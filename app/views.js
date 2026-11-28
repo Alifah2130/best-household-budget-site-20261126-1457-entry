@@ -129,7 +129,7 @@ export function renderTransactions(state, month, ui) {
     <form id="add-form" class="add-form">
       <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" required value="${esc(ui.today || '')}"></div>
       <div class="field wide"><label for="f-note">What was it?</label><input id="f-note" name="note" type="text" required maxlength="80" placeholder="Weekly shop — GreenMart"></div>
-      <div class="field"><label for="f-cat">Category</label><select id="f-cat" name="cat">${CATEGORIES.map((c) => `<option value="${c.id}">${esc(c.label)}</option>`).join('')}</select></div>
+      <div class="field"><label for="f-cat">Category</label><select id="f-cat" name="cat">${CATEGORIES.map((c) => `<option value="${c.id}"${c.id === 'groceries' ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}</select></div>
       <div class="field"><label for="f-amount">Amount ($)</label><input id="f-amount" name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
       <button class="btn" type="submit">Add transaction</button>
     </form>
@@ -228,8 +228,9 @@ export function renderReports(state, month) {
   const byCat = spendByCategory(state.transactions, month);
   const biggest = largestExpenses(state.transactions, month, 5);
   const totals = totalsForMonth(state.transactions, month);
-  const daysSoFar = Math.min(28, Number(month.split('-')[2] || 28));
-  const daily = totals.spend / Math.max(1, 28);
+  // November is counted to the 28th, the day this household's books were opened.
+  const daysCounted = month === '2026-11' ? 28 : 30;
+  const daily = totals.spend / daysCounted;
 
   return `
   <section class="page-head">

@@ -154,7 +154,7 @@ a:hover { text-decoration-thickness: 2px; }
   background: #fff; font: inherit; color: var(--ink);
 }
 .btn {
-  padding: 0.55rem 1rem; border: none; border-radius: 7px;
+  padding: 0.55rem 1rem; border: none; border-radius: 7px; white-space: nowrap;
   background: var(--teal); color: #fff; font: inherit; font-weight: 700; cursor: pointer;
 }
 .btn:hover { background: var(--teal-deep); }
