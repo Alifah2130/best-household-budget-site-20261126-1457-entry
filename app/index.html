@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HearthLedger — the household budget</title>
+<meta name="description" content="HearthLedger keeps a household's budget in one place: what came in, what went out, what each category may spend, and what is being saved for.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">H</span>
+    <div>
+      <strong>HearthLedger</strong>
+      <span class="brand-sub">The Marlowe household budget</span>
+    </div>
+  </div>
+  <div class="month-picker" role="group" aria-label="Choose a month">
+    <button type="button" id="prev-month" aria-label="Previous month">‹</button>
+    <span id="current-month">November 2026</span>
+    <button type="button" id="next-month" aria-label="Next month">›</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="main-nav" aria-label="Sections">
+    <a href="#/">Overview</a>
+    <a href="#/transactions">Transactions</a>
+    <a href="#/categories">Category budgets</a>
+    <a href="#/goals">Savings goals</a>
+    <a href="#/reports">Reports</a>
+  </nav>
+
+  <main id="view" aria-live="polite"></main>
+</div>
+
+<footer class="foot">
+  <p>Figures are kept on this device only — nothing leaves the browser. <button type="button" id="reset-demo" class="linklike">Reset to the starting figures</button></p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
